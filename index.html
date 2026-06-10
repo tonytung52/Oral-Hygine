@@ -1,0 +1,409 @@
+# Oral-Hygine
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>現代口腔衛生教育指南</title>
+    <style>
+        /* 全局重置與電子畫框標準尺寸 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body, html {
+            width: 100%;
+            background-color: #0f172a; /* 深色優雅背景，突顯畫框質感 */
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* 投影片主容器 - 符合標準 16:9 比例 */
+        .slide-deck {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            padding: 40px 0;
+        }
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* -------------------------------------------------------------
+           【重要】利用 CSS 向量繪圖技術，確保圖片在 GitHub Pages 100% 完美呈現、永不掉圖
+        ------------------------------------------------------------- */
+        .visual-container {
+            flex: 0.95;
+            height: 100%;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #eef2f6 0%, #dfe7ef 100%);
+            box-shadow: inset 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Slide 1 & 10: 滿版醫學高質感背景 (無方框) */
+        .bg-hero-smile {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px;
+        }
+        /* 向量完美微笑視覺 */
+        .vector-smile {
+            width: 350px;
+            height: 120px;
+            border: 8px solid #ffffff;
+            border-radius: 0 0 180px 180px;
+            margin-top: 40px;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .vector-smile::before {
+            content: ''; position: absolute; top: 0; left: 10%; width: 80%; height: 25px;
+            background: #ffffff; border-radius: 0 0 10px 10px;
+        }
+
+        /* Slide 2: 全身健康醫學關聯圖 */
+        .med-map { width: 80%; height: 80%; position: relative; }
+        .med-core { width: 90px; height: 90px; background: #e11d48; border-radius: 50%; position: absolute; top: 40%; left: 45%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 32px; box-shadow: 0 0 30px rgba(225,29,72,0.6); }
+        .med-organ { width: 70px; height: 70px; background: #0284c7; border-radius: 50%; position: absolute; color: white; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .o-1 { top: 10%; left: 15%; } .o-2 { top: 15%; right: 15%; } .o-3 { bottom: 15%; left: 20%; } .o-4 { bottom: 12%; right: 20%; }
+        .med-line { position: absolute; background: rgba(2, 132, 199, 0.4); height: 4px; transform-origin: left center; }
+
+        /* Slide 3: 牙周病變臨床對比 */
+        .disease-compare { width: 100%; height: 100%; display: flex; }
+        .comp-left { flex: 1; background: #f0fdf4; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: #166534; border-right: 4px solid #ffffff; }
+        .comp-right { flex: 1; background: #fef2f2; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: #991b1b; }
+        .gums-healthy { width: 160px; height: 60px; background: #f43f5e; border-radius: 30px 30px 0 0; margin-bottom: 20px; opacity: 0.6; }
+        .gums-sick { width: 160px; height: 60px; background: #991b1b; border-radius: 30px 30px 0 0; margin-bottom: 20px; border: 4px solid #dc2626; }
+
+        /* Slide 4: 45度貝氏刷牙 */
+        .brush-45 { width: 200px; height: 80px; background: #e2e8f0; border-radius: 20px 20px 0 0; position: relative; transform: rotate(-45deg); }
+        .brush-handle { width: 40px; height: 250px; background: #0ea5e9; position: absolute; bottom: -240px; left: 80px; border-radius: 10px; }
+
+        /* Slide 5: C字型牙線 */
+        .floss-c { width: 140px; height: 140px; border: 8px solid #0284c7; border-radius: 50%; border-left-color: transparent; transform: rotate(45deg); }
+
+        /* Slide 6: 牙間刷橫向清潔 */
+        .inter-brush { width: 280px; height: 25px; background: #64748b; border-radius: 5px; position: relative; }
+        .inter-brush::after { content: '|||||||||||||||||||||||||'; position: absolute; top: -12px; left: 20px; color: #0ea5e9; font-size: 32px; letter-spacing: 2px; }
+
+        /* Slide 7: 飲食紅綠燈 */
+        .food-split { width: 100%; height: 100%; display: flex; }
+        .food-good { flex: 1; background: #f0fdf4; display: flex; align-items: center; justify-content: center; font-size: 90px; border-right: 2px solid #cbd5e0; }
+        .food-bad { flex: 1; background: #fff5f5; display: flex; align-items: center; justify-content: center; font-size: 90px; }
+
+        /* Slide 8: 酸蝕琺瑯質 */
+        .enamel-acid { width: 150px; height: 180px; background: #fef08a; border-radius: 40px 40px 10px 10px; border: 6px dashed #ca8a04; }
+
+        /* Slide 9: 含氟防護盾 */
+        .shield-vector { width: 160px; height: 190px; background: #009879; border-radius: 0 0 80px 80px; position: relative; display: flex; align-items: center; justify-content: center; color: white; font-size: 64px; font-weight: bold; box-shadow: 0 15px 30px rgba(0,152,121,0.4); }
+
+        /* Slide 10: 結尾滿版綠色調 */
+        .bg-hero-end {
+            background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px;
+        }
+
+        /* -------------------------------------------------------------
+           文字與兩欄排版標準化（特大字級，適合遠距離閱讀）
+        ------------------------------------------------------------- */
+        .slide-header {
+            padding: 50px 80px 15px 80px;
+            width: 100%;
+        }
+        .slide-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: #0f172a;
+            border-left: 8px solid #0284c7;
+            padding-left: 20px;
+            letter-spacing: 1px;
+        }
+        .content-container {
+            flex: 1;
+            display: flex;
+            padding: 0 80px 50px 80px;
+            align-items: center;
+            gap: 60px;
+            width: 100%;
+        }
+        .text-side {
+            flex: 1.05;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .text-focus {
+            font-size: 32px;
+            color: #1e3a8a;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        .points-list {
+            list-style: none;
+        }
+        .points-list li {
+            font-size: 25px;
+            color: #334155;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 40px;
+            font-weight: 500;
+        }
+        .points-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #0d9488;
+            font-weight: 900;
+        }
+
+        /* 滿版標題與副標題特效 */
+        .hero-main-title {
+            font-size: 82px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            text-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+        .hero-sub-title {
+            font-size: 38px;
+            color: #f1f5f9;
+            font-weight: 400;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-deck">
+
+        <!-- Slide 1: 歡迎首頁（主要視覺最大化、無方框遮擋） -->
+        <div class="slide bg-hero-smile">
+            <h1 class="hero-main-title">歡迎蒞臨診所</h1>
+            <p class="hero-sub-title">口腔健康 輕鬆把關</p>
+            <div class="vector-smile"></div>
+        </div>
+
+        <!-- Slide 2: 全身健康的守門員（全新精美關聯圖） -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">全身健康的守門員</h2>
+            </div>
+            <div class="content-container">
+                <div class="text-side">
+                    <p class="text-focus">口腔與全身系統器官緊密相連</p>
+                    <ul class="points-list">
+                        <li>牙周致病菌及毒素極易隨血液擴散至全身。</li>
+                        <li>臨床證實與心血管疾病、糖尿病具高度相關性。</li>
+                        <li>維護口腔潔淨，就是守護全身健康的第一道防線。</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="med-map">
+                        <div class="med-core">口腔</div>
+                        <div class="med-organ o-1">🧠 大腦</div>
+                        <div class="med-organ o-2">🫀 心臟</div>
+                        <div class="med-organ o-3">🫁 肺部</div>
+                        <div class="med-organ o-4">🩸 血糖</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: 認識牙周病：無聲的殺手 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">認識牙周病：無聲的殺手</h2>
+            </div>
+            <div class="content-container">
+                <div class="text-side">
+                    <p class="text-focus">刷牙流血是牙齦發出的危險求救訊號！</p>
+                    <ul class="points-list">
+                        <li>健康牙齦：呈現粉紅色、緊實、刷牙絕不流血。</li>
+                        <li>初期牙齦炎：邊緣發紅腫脹、易出血，牙菌斑正大肆堆積。</li>
+                        <li>若長期忽視，破壞將深入牙槽骨，最終導致牙齒鬆動。</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="disease-compare">
+                        <div class="comp-left">
+                            <div class="gums-healthy"></div>
+                            健康粉紅牙齦
+                        </div>
+                        <div class="comp-right">
+                            <div class="gums-sick"></div>
+                            發炎紅腫牙齦
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: 精準潔牙：貝氏刷牙 45 度角 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">精準潔牙：貝氏刷牙 45 度角</h2>
+            </div>
+            <div class="content-container">
+                <div class="text-side">
+                    <p class="text-focus">刷牙不是用力刷表面，而是刷對關鍵橫溝</p>
+                    <ul class="points-list">
+                        <li>將刷毛對準牙齒與牙齦交界處（牙齦溝）。</li>
+                        <li>傾斜 45 度角，讓刷毛深入最易藏污納垢的盲區。</li>
+                        <li>每次對準兩顆牙，輕輕做水平短距離的橫向顫動。</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="brush-45">
+                        <div class="brush-handle"></div>
+                    </div>
+                    <div style="position:absolute; bottom:20px; font-size:24px; font-weight:bold; color:#1e293b;">深入牙齦溝 45° 示意</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: 牙線技巧：不可或缺的 C 字包覆 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">牙線技巧：不可或缺的 C 字包覆</h2>
+            </div>
+            <div class="content-container">
+                <div class="text-side">
+                    <p class="text-focus">牙刷只能刷到 60% 表面，鄰接面全靠牙線</p>
+                    <ul class="points-list">
+                        <li>將牙線溫柔滑入牙縫，切勿用力過猛以免割傷牙齦。</li>
+                        <li>順著牙齒表面「彎成 C 字型」緊緊包裹住單側牙面。</li>
+                        <li>上下輕輕刮拭，將隱藏在鄰接面的齒垢與菌斑帶出。</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="floss-c"></div>
+                    <div style="position:absolute; font-size:22px; font-weight:bold; color:#0369a1;">C-Shape Hug</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: 牙間刷：寬大齒縫的死角剋星 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">牙間刷：寬大齒縫的死角剋星</h2>
+            </div>
+            <div class="content-container">
+                <div class="text-side">
+                    <p class="text-focus">針對牙齦萎縮、植牙與矯正者的必備利器</p>
+                    <ul class="points-list">
+                        <li>依據齒縫大小選擇合適尺寸，切勿強行硬擠。</li>
+                        <li>由水平方向輕輕穿過齒縫，前後往返滑動清潔。</li>
+                        <li>完美清除牙刷與牙線無法完全觸及的三角形巨大盲區。</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="inter-brush"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: 生活習慣：智慧飲食潔牙術 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">生活習慣：智慧飲食潔牙術</h2>
+            </div>
+            <div class="content-container">
+                <div class="text-side">
+                    <p class="text-focus">吃對防護食物，牙齒自帶天然抗性</p>
+                    <ul class="points-list">
+                        <li>減少頻繁攝取高糖、黏性強、易滯留口腔的精緻甜點。</li>
+                        <li>多咀嚼高纖維蔬果，能有效促進唾液分泌、幫助口腔自潔。</li>
+                        <li>適量攝取富含 calcium 鈣質的起司與乳製品，保護琺瑯質。</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="food-split">
+                        <div class="food-good">🥦🧀</div>
+                        <div class="food-bad">🍩🥤</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: 認識酸蝕：琺瑯質的隱形天敵 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">認識酸蝕：琺瑯質的隱形天敵</h2>
+            </div>
+            <div class="content-container">
+                <div class="text-side">
+                    <p class="text-focus">頻繁接觸酸性飲食，會悄悄軟化牙齒表面</p>
+                    <ul class="points-list">
+                        <li>氣泡水、果汁、檸檬水及胃食道逆流是造成酸蝕的主因。</li>
+                        <li>酸性飲食後，建議先用清水大量漱口，平衡口中酸鹼度。</li>
+                        <li>靜待 30 分鐘讓琺瑯質再礦化結晶後，再行刷牙更安全。</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="enamel-acid"></div>
+                    <div style="position:absolute; bottom:30px; font-size:20px; font-weight:bold; color:#854d0e;">⚠️ 琺瑯質變薄、脫鈣示意</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: 氟化物：您的牙齒防護罩 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">氟化物：您的牙齒防護罩</h2>
+            </div>
+            <div class="content-container">
+                <div class="text-side">
+                    <p class="text-focus">選對防護牙膏，天天幫牙齒披上隱形甲冑</p>
+                    <ul class="points-list">
+                        <li>選購潔牙用品時，請認明含氟量大於 1000 ppm 的牙膏。</li>
+                        <li>氟離子能有效促進再礦化，修復初期的微小脫鈣。</li>
+                        <li>顯著增強琺瑯質對酸性物質與細菌酸性代謝物的抵抗力。</li>
+                    </ul>
+                </div>
+                <div class="visual-container">
+                    <div class="shield-vector">F¯</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: 完美結尾（純衛教、無私人推廣資訊） -->
+        <div class="slide bg-hero-end">
+            <h1 class="hero-main-title">自信微笑 從今天開始</h1>
+            <p class="hero-sub-title">每半年定期檢查與洗牙</p>
+            <div class="vector-smile" style="border-color: #ffffff; width: 260px;"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>
